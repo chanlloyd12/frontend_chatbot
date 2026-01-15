@@ -1,0 +1,46 @@
+﻿<div class="container-fluid d-flex flex-column p-3" style="height: calc(100vh - 64px); background-color: #f4f7f9; overflow: hidden;">
+    
+    <div *ngIf="account" class="flex-shrink-0 pt-2">
+        <h1 class="h4">Welcome, {{account.firstName}}!</h1>
+        <p class="text-muted small mb-2">Logged in as: {{account.role}}</p>
+    </div>
+
+    <div *ngIf="account" class="card shadow-sm flex-grow-1 d-flex flex-column overflow-hidden mb-2" style="border-radius: 12px; border: none;">
+        
+        <div class="card-header bg-dark text-white py-2 d-flex justify-content-between align-items-center">
+            <span class="small fw-bold"><i class="bi bi-robot me-2"></i>Gemini AI Assistant</span>
+            <span class="badge rounded-pill bg-success" style="font-size: 0.6rem;">Online</span>
+        </div>
+
+        <div class="card-body overflow-auto flex-grow-1 p-3" #scrollMe style="background: #ffffff;">
+            <div *ngFor="let msg of messages" class="mb-3 d-flex" 
+                 [ngClass]="msg.sender === 'user' ? 'justify-content-end' : 'justify-content-start'">
+                
+                <div [ngClass]="msg.sender === 'user' ? 'bg-primary text-white' : 'bg-light text-dark border'" 
+                     class="p-2 px-3 shadow-sm" 
+                     style="max-width: 85%; white-space: pre-wrap; font-size: 0.9rem; border-radius: 15px;">
+                    {{msg.text}}
+                </div>
+            </div>
+            
+            <div *ngIf="isLoading" class="text-start mb-2">
+                <div class="spinner-dots p-2 px-3 bg-light rounded-pill border d-inline-block">
+                    <small class="text-muted">AI is thinking...</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white border-top p-2">
+            <div class="input-group input-group-sm">
+                <input type="text" class="form-control" 
+                       [(ngModel)]="userInput" 
+                       (keyup.enter)="sendChat()" 
+                       placeholder="Ask something..."
+                       [disabled]="isLoading">
+                <button class="btn btn-primary" (click)="sendChat()" [disabled]="isLoading">
+                    Send
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
